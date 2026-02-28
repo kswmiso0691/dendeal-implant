@@ -185,6 +185,20 @@ body {
 .nav-contact-btn svg {
   width: 18px; height: 18px;
 }
+.nav-phone-btn {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 36px; height: 36px;
+  background: rgba(255,255,255,0.12);
+  border: 1px solid rgba(255,255,255,0.2);
+  border-radius: 10px;
+  color: white;
+  text-decoration: none;
+  font-size: 18px;
+  transition: background 0.2s;
+}
+.nav-phone-btn:active { background: rgba(255,255,255,0.25); }
 
 .float-circle {
   position: absolute; border-radius: 50%; border: 1px solid rgba(255,255,255,0.1);
@@ -702,7 +716,7 @@ body {
   }
 
   /* Footer */
-  .footer { padding: 40px 16px 100px; }
+  .footer { padding: 40px 16px 40px; }
   .footer .brand { font-size: 18px; }
   .footer p { font-size: 13px; }
 
@@ -710,8 +724,11 @@ body {
   .divider-wave { height: 40px; }
   .divider-wave::after { height: 40px; }
 
-  /* Show mobile CTA bar */
-  .mobile-cta-bar { display: block; }
+  /* Hide mobile CTA bar */
+  .mobile-cta-bar { display: none !important; }
+
+  /* Show phone button in nav */
+  .nav-phone-btn { display: inline-flex; }
 
   /* Float circles smaller */
   .float-circle:nth-child(1) { width: 180px; height: 180px; }
@@ -725,10 +742,13 @@ body {
 <!-- TOP NAV -->
 <nav class="top-nav">
   <div class="nav-logo">덴딜 <span>임플란트</span></div>
-  <a href="https://pf.kakao.com/_dMbgn/chat" target="_blank" class="nav-contact-btn">
+  <div style="display:flex;align-items:center;gap:10px;">
+    <a href="tel:031-360-0419" class="nav-phone-btn" aria-label="전화하기">📞</a>
+    <a href="https://pf.kakao.com/_dMbgn/chat" target="_blank" class="nav-contact-btn">
     <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3C6.48 3 2 6.58 2 11c0 2.83 1.88 5.29 4.68 6.68l-.8 3.02c-.1.36.28.64.6.44L10.4 18.5c.52.07 1.06.1 1.6.1 5.52 0 10-3.58 10-8s-4.48-8-10-8z"/></svg>
     카카오톡 문의하기
   </a>
+  </div>
 </nav>
 
 <!-- HERO -->
